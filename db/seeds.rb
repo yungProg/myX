@@ -7,8 +7,3 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
-4.times do |i|
-  User.create!(username: "user#{i + 1}", email: "user#{i + 1}@example.com", password: "qwertyuiop")
-end
-
-User.first.posts.create(content: "first post on this awesome app!")
