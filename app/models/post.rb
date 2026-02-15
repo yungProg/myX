@@ -1,6 +1,7 @@
 class Post < ApplicationRecord
   validates :content, presence: true
   validate :acceptable_images
+  validate :max_images
 
   has_many_attached :images
 
@@ -24,5 +25,9 @@ class Post < ApplicationRecord
         errors.add(:images, "each image should be ≤ 5MB")
       end
     end
+  end
+
+  def max_images
+    errors.add(:images, "count should not exceed 4") if images.count > 4
   end
 end
