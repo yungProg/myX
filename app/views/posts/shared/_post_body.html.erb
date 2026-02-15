@@ -1,0 +1,12 @@
+<%= link_to post do %>
+    <div class="post-content">
+        <%= post.content %>
+    </div>
+    <div class="imgs-wrapper">
+        <% post.images.each do |image| %>
+            <%= link_to url_for(image), class: "nn" do %>
+            <%= image_tag image, width: "100%" %>
+            <% end %>
+        <% end %>
+    </div>
+<% end %>

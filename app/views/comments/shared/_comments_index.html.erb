@@ -1,0 +1,21 @@
+<% comments.each do |comment| %>
+    <div class="post-wrapper comments">
+        <div class="about-post">
+            <ul class="about-author">
+                <li class="author-pfp"><%= image_tag avatar_url_for(current_user, size: 24) %></li>
+                <ul>
+                    <li class="author-name"><%= comment.user.username %></li>
+                    <li class="author-email"><span class="center-dot">&centerdot;</span> <%= comment.user.email %></li>
+                </ul>
+                <div class="post-age">
+                    <span class="center-dot">&centerdot;</span> <%= post_duration(comment.created_at) %>
+                </div>
+            </ul>
+        </div>
+        <div>
+            <div class="post-content">
+                <%= comment.message %>
+            </div>
+        </div>
+    </div>
+<% end %>

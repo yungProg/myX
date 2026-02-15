@@ -1,0 +1,7 @@
+<%= form_with model: Comment.new, class: "comment-form" do |f| %>
+    <div class="comment-box">
+        <%= f.text_area :message, placeholder: "Post your reply", autofocus: true, class: "border-2" %><br>
+        <%= f.hidden_field :post_id, value: @post.id %>
+    </div>
+    <%= f.submit "Post", class: "comment-action" %>
+<% end %>

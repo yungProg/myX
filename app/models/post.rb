@@ -1,12 +1,14 @@
 class Post < ApplicationRecord
-  has_many_attached :images
-  has_many :likes
-  has_many :likers, through: :likes
-
-  has_many :comments
-  belongs_to :author, class_name: "User"
   validates :content, presence: true
   validate :acceptable_images
+
+  has_many_attached :images
+
+  has_many :likes
+  has_many :likers, through: :likes
+  has_many :comments
+
+  belongs_to :author, class_name: "User"
 
   private
 

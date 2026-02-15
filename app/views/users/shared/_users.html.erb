@@ -1,0 +1,14 @@
+<ul>
+    <% users.each do |user| %>
+        <li class="grid grid-cols-2 mb-4 border-b users-list">
+            <span><%= user.username %></span>
+            <span class="col-start-2 col-end-3">
+                <% if current_user.followings.include?(user) %>
+                    <%= button_to "Unfollow", user_following_path(user), method: :delete, data: { turbo_confirm: "You will unfollow #{user.username}" }, class:"follow-btn" %>
+                <% else %>
+                    <%= button_to "Follow", user_followings_path, params: { following_id: user.id}, class:"follow-btn" %>
+                <% end %>
+            </span>
+        </li>
+    <% end %>
+</ul>

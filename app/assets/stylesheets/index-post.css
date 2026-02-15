@@ -38,8 +38,25 @@
     margin-left: 32px;
 }
 
+.imgs-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+}
+
+.imgs-wrapper > a:first-of-type {
+    display: none;
+}
+
+.imgs-wrapper img {
+    width: 100%;
+    aspect-ratio: 1/1;
+}
+
 .post-footer {
     margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
 }
 
 .author-email, .post-age {

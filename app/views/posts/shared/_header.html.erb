@@ -11,9 +11,13 @@
         <% end %>
         <li>
             <%= link_to root_path do%>
-                <h1>MyX</h1>
+                <h1 class="font-bold text-3xl text-blue-400">MyX</h1>
             <% end %>
         </li>
-        <li><%= link_to "Create post", new_post_path %></li>
+        <% unless new_post %>
+            <%= link_to new_post_path do %>
+                <li class="bg-blue-400 p-2 rounded-lg text-white font-bold">Create post</li>
+            <% end %>
+        <% end %>
     </ul>
 </div>

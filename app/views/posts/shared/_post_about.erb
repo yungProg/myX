@@ -1,0 +1,21 @@
+<div class="about-post">
+    <ul class="about-author">
+        <% if post.author.profile.avatar.attached? %>
+            <li class="author-pfp"><%= image_tag post.author.profile.avatar.variant(:pin) %></li>
+        <% else %>
+            <li class="author-pfp"><%= image_tag avatar_url_for(current_user, size: 24) %></li>
+        <% end %>
+        <ul>
+            <li class="author-name"><%= post.author.username %></li>
+            <li class="author-email"><span class="center-dot">&centerdot;</span> <%= post.author.email %></li>
+        </ul>
+    </ul>
+    <div class="post-age">
+        <span class="center-dot">&centerdot;</span> <%= post_duration(post.created_at) %>
+    </div>
+    <div>
+        <% if post.author != current_user && !post.author.followers.include?(current_user)%>
+            <%= button_to "Follow", user_followings_path, params: { following_id: post.author.id }, class: "follow-btn" %>
+        <% end %>
+    </div>
+</div>

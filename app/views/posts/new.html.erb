@@ -1,6 +1,4 @@
-<%= link_to root_path do%>
-<h1>MyX</h1>
-<% end %>
+<%= render "posts/shared/header", new_post: true %>
 <%= form_with model: @post do |f| %>
     <div>
         <%= f.text_area :content, placeholder: "What's happening", class: "post-textarea" %><br>

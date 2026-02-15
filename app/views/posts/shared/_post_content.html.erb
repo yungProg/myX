@@ -1,0 +1,8 @@
+<div class="post-content">
+    <%= post.content %>
+    <div class="grid grid-cols-2 grid-rows-2 gap-0.5">
+        <% post.images.each do |image| %>
+            <%= image_tag image, width:"100%", class:"bg-blue-700, h-80" %>
+        <% end %>
+    </div>
+</div>

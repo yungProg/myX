@@ -5,6 +5,7 @@ class User < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
+
   validates :username, presence: true, uniqueness: { case_sensitive: false }
   validates_format_of :username, with: /^[a-zA-Z0-9_\.]*$/, multiline: true
 
@@ -17,10 +18,10 @@ class User < ApplicationRecord
   has_many :posts, foreign_key: :author_id
   has_many :comments
 
-  has_one :profile
-
   has_many :likeds, class_name: "Like", foreign_key: :user_id
   has_many :liked_posts, through: :likeds, source: :post
+
+  has_one :profile
 
   scope :other_users, ->(uid) { where.not("id = ?", uid) }
 
