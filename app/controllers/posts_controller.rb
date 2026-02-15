@@ -1,13 +1,14 @@
 class PostsController < ApplicationController
   before_action :authenticate_user!
+  before_action :np1, only: [ :index, :show ]
 
   def index
-    @posts = Post.all
+    @posts = np1.all
   end
 
   def show
-    @post = Post.find(params[:id])
-    @comments = @post.comments
+    @post = np1.find(params[:id])
+    @comments = @post.comments.includes(:user)
   end
 
   def new
@@ -29,5 +30,9 @@ class PostsController < ApplicationController
 
   def post_params
     params.expect(post: [ :content, images: [] ])
+  end
+
+  def np1
+    Post.includes(:comments, :likers, author: [ :profile ])
   end
 end

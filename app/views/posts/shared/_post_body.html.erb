@@ -4,7 +4,7 @@
     </div>
     <div class="imgs-wrapper">
         <% post.images.each do |image| %>
-            <%= link_to url_for(image), class: "nn" do %>
+            <%= link_to url_for(image) do %>
             <%= image_tag image, width: "100%" %>
             <% end %>
         <% end %>
